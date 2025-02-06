@@ -1,6 +1,6 @@
-### GitHub Wiki
+# AutoWire.DI Wiki 
 
-# AutoWire.DI Wiki
+[![NuGet Version](https://img.shields.io/nuget/v/AutoWire.DI.svg)](https://www.nuget.org/packages/AutoWire.DI/)
 
 Welcome to the AutoWire.DI Wiki! This guide provides comprehensive details on using the AutoWire.DI library in your .NET projects.
 
@@ -21,7 +21,7 @@ Get started with AutoWire.DI by simply adding the package to your project and ut
 1. **Install the package**:
 
    ```bash
-   dotnet add package AutoWire.DI --version 1.1.0
+   dotnet add package AutoWire.DI
    ```
 
 2. **Annotate your service class** with `[AutoInject]`:
