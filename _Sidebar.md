@@ -7,3 +7,5 @@
 - [Managing Multiple Interfaces](#managing-multiple-interfaces)
 - [Generic Type Support](#generic-type-support)
 - [Detailed Feature Usage](#detailed-feature-usage)
+
+---
