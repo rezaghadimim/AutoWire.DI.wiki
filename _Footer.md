@@ -1,7 +1,5 @@
 ---
 
-## About this Project
-
 This project is maintained by [Reza Ghadimi](https://github.com/rezaghadimim).  
 For more information, visit the [GitHub Repository](https://github.com/rezaghadimim/AutoWire.DI).
 
