@@ -13,6 +13,7 @@ Welcome to the AutoWire.DI Wiki! This guide provides comprehensive details on us
 5. [Managing Multiple Interfaces](#managing-multiple-interfaces)
 6. [Generic Type Support](#generic-type-support)
 7. [Detailed Feature Usage](#detailed-feature-usage)
+8. [Keyed AutoInject Example](#keyed-autoinject-example) 
 
 ### Quick Start Example
 
@@ -139,3 +140,56 @@ AutoWire.DI ensures that your dependency injection setup is both simplified and 
 - **Ease of Use**: The `[AutoInject]` attribute minimizes manual service setup in DI containers.
 - **Robust Error Handling**: Includes exceptions like `DuplicateServiceRegistrationException` and `AmbiguousServiceTypeException` for clear error diagnostics.
 - **Highly Configurable**: Offers extensive customizability to fit diverse architectural patterns and requirements.
+
+### Keyed AutoInject Example
+The `[KeyedAutoInject]`attribute allows you to register services with a unique key derived from the class name or a specified key. This is particularly useful when you need to manage multiple implementations of the same service type or when disambiguation is required.
+
+1. **Define a Service Class with KeyedAutoInject**:
+   ```csharp
+   using AutoWire.DI.Attributes;
+
+   // Uses the class name as the key
+   [KeyedAutoInject]
+   public class UserService
+   {
+       public void Execute()
+       {
+           Console.WriteLine("UserService is executing!");
+       }
+   }
+
+   // Specifies a custom key
+   [AutoInject("adminServiceKey")]
+   public class AdminService
+   {
+       public void PerformAdminActions()
+       {
+           Console.WriteLine("AdminService is performing admin actions!");
+       }
+   }
+   ```
+
+2. **Using the Services**:
+   These services can now be resolved and used in your application. 
+
+   ```csharp
+   public class MyController
+   {
+       private readonly UserService _userService;
+       private readonly AdminService _adminService;
+
+       public MyController(
+           [FromKeyedServices(nameof(UserService))] UserService userService,
+           [FromKeyedServices(nameof(AdminService))] AdminService adminService)
+       {
+           _userService = userService;
+           _adminService = adminService;
+       }
+
+       public void ExecuteServices()
+       {
+           _userService.Execute();
+           _adminService.PerformAdminActions();
+       }
+   }
+   ```
